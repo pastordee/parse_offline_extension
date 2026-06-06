@@ -1,3 +1,21 @@
+## 1.1.0
+
+* **Map-based storage** (`offline_cache_<ClassName>_v2`): objects are stored as
+  `Map<objectId, jsonString>` instead of `List<String>`, making every
+  single-object read, write, existence check, and removal an O(1) hash
+  operation instead of an O(n) linear scan.
+* **Auto-migration**: the old `List<String>` format is automatically upgraded
+  on first access; existing cached data is preserved.
+* `updateInLocalCache` now returns `Future<bool>` indicating whether the object
+  was found (previously `Future<void>`).
+* `syncLocalCacheWithServer` accepts an optional `shouldSync` predicate to
+  skip objects that should not overwrite server state.
+* All `json.decode` calls are wrapped in try-catch; corrupt entries are
+  skipped rather than crashing the operation.
+* `clearLocalCacheForClass` uses `store.remove()` (single key) instead of
+  `store.setStringList([])` (leaves empty list entry).
+* Replaced all `print()` calls with `debugPrint()`.
+
 ## 1.0.0
 
 * Initial public release.

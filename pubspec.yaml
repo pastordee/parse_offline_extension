@@ -3,7 +3,7 @@ description: >-
   Offline caching extension for Parse Server SDK Flutter. Adds O(1) local
   storage, batch saves, auto-migration, and connectivity-aware live lists
   to any ParseObject subclass.
-version: 1.0.0
+version: 1.1.0
 repository: https://github.com/pastordee/parse_offline_extension
 issue_tracker: https://github.com/pastordee/parse_offline_extension/issues
 

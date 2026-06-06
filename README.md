@@ -32,7 +32,7 @@ required.
 ```yaml
 dependencies:
   parse_server_sdk_flutter: '>=9.0.0 <11.0.0'
-  parse_offline_extension: ^1.0.0
+  parse_offline_extension: ^1.1.0
 ```
 
 ```dart
